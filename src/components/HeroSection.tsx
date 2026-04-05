@@ -1,5 +1,7 @@
 import { ArrowDown, FolderOpen, Mail, Download } from "lucide-react";
 
+const PROFILE_PHOTO_SRC = `${import.meta.env.BASE_URL}profile-photo.jpg`;
+
 export default function HeroSection() {
   return (
     <section className="relative min-h-screen flex items-center justify-center overflow-hidden">
@@ -61,13 +63,15 @@ export default function HeroSection() {
         {/* Image placeholder — 2 cols */}
         <div className="md:col-span-2 flex justify-center">
           <div className="relative">
-            <div className="w-56 h-56 sm:w-64 sm:h-64 rounded-2xl bg-surface-raised border border-subtle shadow-elevated overflow-hidden flex items-center justify-center">
-              <div className="text-center space-y-2">
-                <div className="w-16 h-16 mx-auto rounded-full bg-muted flex items-center justify-center">
-                  <span className="text-2xl font-bold text-primary">HÂ</span>
-                </div>
-                <p className="text-xs text-muted-foreground">Profile Photo</p>
-              </div>
+            <div className="w-56 h-56 sm:w-64 sm:h-64 rounded-2xl bg-surface-raised border border-subtle shadow-elevated overflow-hidden">
+              <img
+                src={PROFILE_PHOTO_SRC}
+                alt="Nguyễn Hồng Ân"
+                className="w-full h-full object-cover"
+                width={256}
+                height={256}
+                decoding="async"
+              />
             </div>
             {/* Decorative glow */}
             <div className="absolute -inset-4 rounded-3xl bg-primary/5 blur-2xl -z-10" />
